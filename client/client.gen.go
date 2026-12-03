@@ -2279,22 +2279,25 @@ type ModelsStrategyConfiguration struct {
 // ModelsSubscriptionResponse defines model for models.SubscriptionResponse.
 type ModelsSubscriptionResponse struct {
 	// AlertConfig subscription config
-	AlertConfig      *DatastoreAlertConfiguration     `json:"alert_config,omitempty"`
-	CreatedAt        *string                          `json:"created_at,omitempty"`
-	DeletedAt        *string                          `json:"deleted_at,omitempty"`
-	DeliveryMode     *DatastoreDeliveryMode           `json:"delivery_mode,omitempty"`
-	DeviceMetadata   *DatastoreDevice                 `json:"device_metadata,omitempty"`
-	EndpointMetadata *DatastoreEndpoint               `json:"endpoint_metadata,omitempty"`
-	FilterConfig     *DatastoreFilterConfiguration    `json:"filter_config,omitempty"`
-	Function         *string                          `json:"function,omitempty"`
-	Name             *string                          `json:"name,omitempty"`
-	ProjectId        *string                          `json:"project_id,omitempty"`
-	RateLimitConfig  *DatastoreRateLimitConfiguration `json:"rate_limit_config,omitempty"`
-	RetryConfig      *DatastoreRetryConfiguration     `json:"retry_config,omitempty"`
-	SourceMetadata   *DatastoreSource                 `json:"source_metadata,omitempty"`
-	Type             *DatastoreSubscriptionType       `json:"type,omitempty"`
-	Uid              *string                          `json:"uid,omitempty"`
-	UpdatedAt        *string                          `json:"updated_at,omitempty"`
+	AlertConfig      *DatastoreAlertConfiguration  `json:"alert_config,omitempty"`
+	CreatedAt        *string                       `json:"created_at,omitempty"`
+	DeletedAt        *string                       `json:"deleted_at,omitempty"`
+	DeliveryMode     *DatastoreDeliveryMode        `json:"delivery_mode,omitempty"`
+	DeviceMetadata   *DatastoreDevice              `json:"device_metadata,omitempty"`
+	EndpointMetadata *DatastoreEndpoint            `json:"endpoint_metadata,omitempty"`
+	FilterConfig     *DatastoreFilterConfiguration `json:"filter_config,omitempty"`
+	Function         *string                       `json:"function,omitempty"`
+
+	// HasEventTypeFilters HasEventTypeFilters indicates whether the subscription list found a configured per-event-type rule.
+	HasEventTypeFilters *bool                            `json:"has_event_type_filters,omitempty"`
+	Name                *string                          `json:"name,omitempty"`
+	ProjectId           *string                          `json:"project_id,omitempty"`
+	RateLimitConfig     *DatastoreRateLimitConfiguration `json:"rate_limit_config,omitempty"`
+	RetryConfig         *DatastoreRetryConfiguration     `json:"retry_config,omitempty"`
+	SourceMetadata      *DatastoreSource                 `json:"source_metadata,omitempty"`
+	Type                *DatastoreSubscriptionType       `json:"type,omitempty"`
+	Uid                 *string                          `json:"uid,omitempty"`
+	UpdatedAt           *string                          `json:"updated_at,omitempty"`
 }
 
 // ModelsTestFilter defines model for models.TestFilter.
@@ -3826,7 +3829,7 @@ type ClientInterface interface {
 
 	// GetSubscriptions List all subscriptions
 	//
-	// This endpoint fetches all the subscriptions.
+	// List subscriptions. A row includes has_event_type_filters when a per-event-type filter has body, header, query, or path rules.
 	//
 	// Corresponds with GET /v1/projects/{projectID}/subscriptions (the `GetSubscriptions` operationId).
 	GetSubscriptions(ctx context.Context, projectID string, params *GetSubscriptionsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
@@ -5351,7 +5354,7 @@ func (c *Client) UpdateSource(ctx context.Context, projectID string, sourceID st
 
 // GetSubscriptions List all subscriptions
 //
-// This endpoint fetches all the subscriptions.
+// List subscriptions. A row includes has_event_type_filters when a per-event-type filter has body, header, query, or path rules.
 //
 // Corresponds with GET /v1/projects/{projectID}/subscriptions (the `GetSubscriptions` operationId).
 func (c *Client) GetSubscriptions(ctx context.Context, projectID string, params *GetSubscriptionsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -11113,7 +11116,7 @@ type ClientWithResponsesInterface interface {
 
 	// GetSubscriptionsWithResponse List all subscriptions
 	//
-	// This endpoint fetches all the subscriptions.
+	// List subscriptions. A row includes has_event_type_filters when a per-event-type filter has body, header, query, or path rules.
 	//
 	// Returns a wrapper object for the known response body format(s).
 	//
@@ -18997,7 +19000,7 @@ func (c *ClientWithResponses) UpdateSourceWithResponse(ctx context.Context, proj
 
 // GetSubscriptionsWithResponse List all subscriptions
 //
-// This endpoint fetches all the subscriptions.
+// List subscriptions. A row includes has_event_type_filters when a per-event-type filter has body, header, query, or path rules.
 //
 // Returns a wrapper object for the known response body format(s).
 //
